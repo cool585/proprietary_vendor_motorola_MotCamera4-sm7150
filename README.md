@@ -41,6 +41,7 @@ Then, find your device in the next list:
 
 ### Devices list:
 
+- Moto G40 Fusion (hanoi)
 - Moto G60 (hanoip)
 
 
