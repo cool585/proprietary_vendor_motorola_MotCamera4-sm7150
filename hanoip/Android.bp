@@ -1,0 +1,38 @@
+android_app_import {
+	name: "MotCamera4-hanoip",
+	owner: "motorola",
+	apk: "proprietary/product/priv-app/MotCamera4-hanoip/MotCamera4-hanoip.apk",
+	preprocessed: true,
+	presigned: true,
+	dex_preopt: {
+		enabled: false,
+	},
+	privileged: true,
+	required: [
+		"com.motorola.camera3.hanoip",
+		"com.motorola.maya",
+		"com.motorola.camera3",
+		"com.motorola.motosignature",
+		"moto-settings",
+		"privapp-permissions-com.motorola.camera3",
+	],
+	product_specific: true,
+	overrides: [
+		"Aperture",
+		"Camera",
+		"Camera2",
+		"Snap",
+		"Snap2",
+		"SnapdragonCamera",
+		"SnapdragonCamera2",
+	],
+}
+
+prebuilt_etc {
+	name: "com.motorola.camera3.hanoip",
+	owner: "motorola",
+	sub_dir: "permissions",
+	src: "proprietary/product/etc/permissions/com.motorola.camera3.hanoip.xml",
+	filename_from_src: true,
+	product_specific: true,
+}
