@@ -31,6 +31,7 @@ $(call inherit-product, vendor/motorola/MotorolaSettingsProvider/motorolasetting
 # Devices: hanoi, hanoip.
 
 TARGET_MOTCAMERA3_LEGACY := true
+TARGET_USES_MOTCAMERA4 := true
 
 # Version: 9.0.18.68
 ifneq (,$(filter %hanoi %hanoip, $(TARGET_MOTCAMERA4)))
