@@ -1,3 +1,8 @@
+//
+// SPDX-FileCopyrightText: The Android Open Source Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
 android_app_import {
 	name: "MotCamera4-hanoip",
 	owner: "motorola",

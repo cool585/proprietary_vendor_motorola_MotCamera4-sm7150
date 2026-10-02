@@ -102,3 +102,11 @@ Questions or issues? Reach me on Telegram:
 - Group: [@Deivid21Hub](https://t.me/Deivid21Hub)
 
 ---
+
+```
+
+SPDX-FileCopyrightText: The Android Open Source Project
+
+SPDX-License-Identifier: Apache-2.0
+
+```
