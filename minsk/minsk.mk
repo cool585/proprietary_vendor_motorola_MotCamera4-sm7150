@@ -6,3 +6,5 @@
 # Moto Camera 3 minsk
 PRODUCT_PACKAGES += \
     MotCamera3-minsk
+
+TARGET_USES_MOTCAMERA3 := true

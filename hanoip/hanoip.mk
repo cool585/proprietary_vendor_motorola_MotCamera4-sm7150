@@ -8,3 +8,4 @@ PRODUCT_PACKAGES += \
     MotCamera4-hanoip
 
 TARGET_MOTCAMERA3_LEGACY := true
+TARGET_USES_MOTCAMERA4 := true
