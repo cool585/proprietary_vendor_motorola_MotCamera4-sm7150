@@ -1,7 +1,7 @@
 # Motorola Moto Camera 4 for sm7150
 
 <p align="center">
-  <img src="https://play-lh.googleusercontent.com/lZdjF6o_NmM8TdH61jW0DUbkF-vfmOtEHNOaFbraMUqo9ZE8A2JqMGLoTesg9aPe2NHA=w416-h235-rw" alt="Moto Camera 4"/>
+  <img src="https://play-lh.googleusercontent.com/C7-93qnLZBbZSe0geh2tIalXLzyBoiq0pAnHLxDyC3Z96Sipfis9hzGJ-OSeZ9kwSO_qttNyvzSkoTaSvq-n=w416-h235-rw" alt="Moto Camera 4"/>
 </p>
 
 <p align="center">
