@@ -70,7 +70,7 @@ git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotCamera3AI-s
 git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotCameraAI-common.git -b android-17 vendor/motorola/MotCameraAI-common
 
 # Moto Signature App
-git clone https://github.com/Deivid-21s-Sources/proprietary_vendor_motorola_MotoSignatureApp.git -b android-17 vendor/motorola/MotoSignatureApp
+git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotoSignatureApp.git -b android-17 vendor/motorola/MotoSignatureApp
 ```
 ---
 
