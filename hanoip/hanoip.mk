@@ -6,3 +6,5 @@
 # Moto Camera 4 Hanoip
 PRODUCT_PACKAGES += \
     MotCamera4-hanoip
+
+TARGET_MOTCAMERA3_LEGACY := true
