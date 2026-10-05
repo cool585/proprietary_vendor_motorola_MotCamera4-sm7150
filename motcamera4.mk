@@ -22,13 +22,13 @@ $(call inherit-product, vendor/motorola/MotorolaSettingsProvider/motorolasetting
 # Version: 8.0.66.60 (MotCamera3)
 ifneq (,$(filter %minsk, $(TARGET_MOTCAMERA3)))
 $(call inherit-product, vendor/motorola/MotCamera2AI/motcamera2ai.mk)
-$(call inherit-product, vendor/motorola/MotCamera4-sm7150/minsk/minsk.mk)
+include vendor/motorola/MotCamera4-sm7150/minsk/minsk.mk
 endif
 
 # Version: 9.0.18.68
 ifneq (,$(filter %hanoi %hanoip, $(TARGET_MOTCAMERA4)))
 $(call inherit-product, vendor/motorola/MotCamera3AI-sm7150/motcamera3ai.mk)
-$(call inherit-product, vendor/motorola/MotCamera4-sm7150/hanoip/hanoip.mk)
+include vendor/motorola/MotCamera4-sm7150/hanoip/hanoip.mk
 endif
 
 # Moto Camera Common
