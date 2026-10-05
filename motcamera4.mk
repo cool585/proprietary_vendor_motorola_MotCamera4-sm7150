@@ -7,9 +7,6 @@
 PRODUCT_SOONG_NAMESPACES += \
     vendor/motorola/MotCamera4-sm7150
 
-# Moto Camera 4 Common
-$(call inherit-product, vendor/motorola/MotCamera-common/common.mk)
-
 # Moto Photo Editor
 $(call inherit-product, vendor/motorola/MotoPhotoEditor/motophotoeditor.mk)
 
@@ -33,3 +30,6 @@ ifneq (,$(filter %hanoi %hanoip, $(TARGET_MOTCAMERA4)))
 $(call inherit-product, vendor/motorola/MotCamera3AI-sm7150/motcamera3ai.mk)
 $(call inherit-product, vendor/motorola/MotCamera4-sm7150/hanoip/hanoip.mk)
 endif
+
+# Moto Camera Common
+$(call inherit-product, vendor/motorola/MotCamera-common/common.mk)
