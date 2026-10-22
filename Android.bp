@@ -1,0 +1,12 @@
+//
+// SPDX-FileCopyrightText: The Android Open Source Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+	imports: [
+		"vendor/motorola/MotCamera-common",
+		"vendor/motorola/MotoSignatureApp",
+		"vendor/motorola/MotorolaSettingsProvider",
+	],
+}
