@@ -1,0 +1,4 @@
+# All blobs below are extracted from hanoip_retail S2RI32.32-20-9-9-2
+
+product/etc/permissions/com.motorola.camera3.hanoip.xml
+product/priv-app/MotCamera4/MotCamera4.apk:product/priv-app/MotCamera4-hanoip/MotCamera4-hanoip.apk

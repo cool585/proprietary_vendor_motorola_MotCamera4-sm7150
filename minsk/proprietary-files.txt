@@ -1,0 +1,4 @@
+# All blobs below are extracted from minsk_retail RPCS31.Q2-109-16-26
+
+product/etc/permissions/com.motorola.camera3.minsk.xml
+product/priv-app/MotCamera3/MotCamera3.apk:product/priv-app/MotCamera3-minsk/MotCamera3-minsk.apk
