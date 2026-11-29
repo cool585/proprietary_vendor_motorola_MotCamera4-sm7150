@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The Android Open Source Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+product/priv-app/MotCamera4-liber/MotCamera4-liber.apk
+product/etc/permissions/com.motorola.camera3.liber.xml

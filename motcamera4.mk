@@ -31,5 +31,10 @@ $(call inherit-product, vendor/motorola/MotCamera3AI-sm7150/motcamera3ai.mk)
 include vendor/motorola/MotCamera4-sm7150/hanoip/hanoip.mk
 endif
 
+ifneq (,$(filter %liber, $(TARGET_MOTCAMERA4)))
+$(call inherit-product, vendor/motorola/MotCamera3AI-sm7150/motcamera3ai.mk)
+include vendor/motorola/MotCamera4-sm7150/liber/liber.mk
+endif
+
 # Moto Camera Common
 $(call inherit-product, vendor/motorola/MotCamera-common/common.mk)
