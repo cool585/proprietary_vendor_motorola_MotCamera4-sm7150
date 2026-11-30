@@ -39,10 +39,11 @@ Unless required by applicable law or agreed to in writing, software distributed 
 
 ### Moto Camera 4
 
-| Device          | Codename |
-| --------------- | -------- |
-| Moto G40 Fusion | `hanoi`  |
-| Moto G60        | `hanoip` |
+| Device                 | Codename |
+| ---------------------- | -------- |
+| Moto G40 Fusion        | `hanoi`  |
+| Moto G60               | `hanoip` |
+| Motorola One Fusion+   | `liber`  |
 
 ### Moto Camera 3
 
@@ -54,9 +55,50 @@ Unless required by applicable law or agreed to in writing, software distributed 
 
 ---
 
+## 🔧 liber (Motorola One Fusion+) port notes
+
+This fork adds and fixes Moto Camera 4 (`com.motorola.camera3`, 9.0.18.68) for the
+**Motorola One Fusion+ (`liber`, SM7150, Android 17)**. The `liber/MotCamera4-liber.apk`
+prebuilt is patched for this device:
+
+- **MCF tuning-provider fallback** — the Motorola IQ tuning provider
+  (`com.motorola.imagertuning.content`) isn't present on the liber build, so
+  `McfUtil.readTuningMcfConfig()` was patched to fall back to the bundled
+  `mcf_config_liber` asset. Without it, MCF reported `missing JSON value: liber`
+  and the viewfinder/photo came out **black**.
+- **Video colour fix** — `ZOOM_BLENDING_VIDEO` was removed from `app_feature_liber`.
+  Normal video was routed through the `ZOOM_BLENDING` logical camera whose AWB is
+  broken on liber (cyan cast); it now uses the direct main sensor, matching
+  slow-motion's correct colour.
+- **Dead AI features hidden** (they need the MCF ML framework / neural models,
+  which do not initialise on this A17 build — `Mcf is not Inception capable`,
+  `SCENE_DETECTION model not loaded`):
+  - `AUTO_SMILE_CAPTURE`, `GESTURE_CAPTURE`, `SMART_COMPOSITION`,
+    `GOOGLE_AR_STICKERS_V2` removed from `app_feature_liber`.
+  - Shot Optimisation (`AI_SCENE_DETECTION`) hidden via a smali patch to the
+    `GeneralSettingsFragment` toggle-visibility chain.
+  - Low Light AI is kept (ArcSoft AILS path, not the broken neural ML).
+- All camera modes verified working on liber: Photo, Video, Portrait, Pro,
+  Slow-motion, Cutout, Spot Colour, Night Vision, Cinemagraph, Panorama,
+  Group Selfie (popup motor), Ultra-Res, Scan, Timelapse, Dual capture.
+
+The Dolby Codec2 boot-crash guard (`zz-dolby-media-c2-delay.rc`, overriding the
+HAL to `class late_start`) lives in the **device tree**
+(`android_device_motorola_liber`), not here.
+
+> A live KernelSU module (`motcamera4-liber-a17`) is also used for on-device
+> testing; it installs the same patched APK to `/data/app` plus the required
+> permission/framework overlays.
+
+---
+
 ## 📦 Cloning the repos
 
 All repos use the `android-17` branch. Run these commands from the root of your ROM source.
+
+> **liber users:** clone this repo from the fork that carries the liber fixes:
+> `https://github.com/cool585/proprietary_vendor_motorola_MotCamera4-sm7150.git`
+> (the upstream GitLab URLs below do not include the liber patched APK).
 
 ### Required
 
