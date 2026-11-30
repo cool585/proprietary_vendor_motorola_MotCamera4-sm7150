@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  Prebuilt Moto Camera 4 (and Moto Camera 3) for custom ROMs on Motorola <b>sdmmagpie</b> (SM6150/SM7150) devices.
+  Prebuilt Moto Camera 4 for custom ROMs on Motorola <b>sdmmagpie</b> (SM6150/SM7150) devices.
 </p>
 
 ---
@@ -44,12 +44,6 @@ Unless required by applicable law or agreed to in writing, software distributed 
 | Moto G40 Fusion        | `hanoi`  |
 | Moto G60               | `hanoip` |
 | Motorola One Fusion+   | `liber`  |
-
-### Moto Camera 3
-
-| Device               | Codename |
-| -------------------- | -------- |
-| Moto G Stylus (2021) | `minsk`  |
 
 > Your device isn't listed? Feel free to reach out (see [Support](#-support)).
 
@@ -138,18 +132,6 @@ TARGET_MOTCAMERA4 := <codename>
 
 $(call inherit-product, vendor/motorola/MotCamera4-sm7150/motcamera4.mk)
 ```
-
-**Moto Camera 3 devices:**
-
-```makefile
-# Moto Camera 3
-TARGET_MOTCAMERA3 := <codename>
-
-$(call inherit-product, vendor/motorola/MotCamera4-sm7150/motcamera4.mk)
-```
-
-> [!NOTE]
-> Both variants inherit the same `motcamera4.mk`; the `TARGET_MOTCAMERA*` flags select which camera gets built.
 
 See this [commit](https://github.com/Evolution-X-Devices/device_motorola_bangkk/commit/49025e7626cb2057be25acb57bee4795aeb74798) for a reference implementation.
 

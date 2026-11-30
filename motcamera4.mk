@@ -17,13 +17,7 @@ $(call inherit-product, vendor/motorola/MotoSignatureApp/motosignatureapp.mk)
 $(call inherit-product, vendor/motorola/MotorolaSettingsProvider/motorolasettingsprovider.mk)
 
 # Moto Camera 4 for sm7150
-# Devices: hanoi, hanoip, minsk.
-
-# Version: 8.0.66.60 (MotCamera3)
-ifneq (,$(filter %minsk, $(TARGET_MOTCAMERA3)))
-$(call inherit-product, vendor/motorola/MotCamera2AI/motcamera2ai.mk)
-include vendor/motorola/MotCamera4-sm7150/minsk/minsk.mk
-endif
+# Devices: hanoi, hanoip, liber.
 
 # Version: 9.0.18.68
 ifneq (,$(filter %hanoi %hanoip, $(TARGET_MOTCAMERA4)))
