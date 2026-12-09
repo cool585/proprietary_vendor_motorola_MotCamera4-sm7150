@@ -90,17 +90,22 @@ HAL to `class late_start`) lives in the **device tree**
 
 All repos use the `android-17` branch. Run these commands from the root of your ROM source.
 
-> **liber users:** clone this repo from the fork that carries the liber fixes:
+> **liber users:** clone the camera repos from the fork that carries the liber
+> fixes and the merged common files:
 > `https://github.com/cool585/proprietary_vendor_motorola_MotCamera4-sm7150.git`
-> (the upstream GitLab URLs below do not include the liber patched APK).
+> and `https://github.com/cool585/proprietary_vendor_motorola_MotCamera3AI-sm7150.git`.
 
 ### Required
 
-```bash
-# Moto Camera
-git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotCamera4-sm7150.git -b android-17 vendor/motorola/MotCamera4-sm7150
+> `MotCamera-common` and `MotCameraAI-common` are now vendored inside the two
+> camera repos below. **Do not clone them separately.**
 
-git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotCamera-common.git -b android-17 vendor/motorola/MotCamera-common
+```bash
+# Moto Camera (patched APK + merged MotCamera-common, Camera 4 only)
+git clone https://github.com/cool585/proprietary_vendor_motorola_MotCamera4-sm7150.git -b android-17 vendor/motorola/MotCamera4-sm7150
+
+# Moto Camera AI (merged MotCameraAI-common)
+git clone https://github.com/cool585/proprietary_vendor_motorola_MotCamera3AI-sm7150.git -b android-17 vendor/motorola/MotCamera3AI-sm7150
 
 # Motorola Settings Provider (required for the app to work)
 git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotorolaSettingsProvider.git -b android-17 vendor/motorola/MotorolaSettingsProvider
@@ -108,16 +113,13 @@ git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotorolaSettin
 # Moto Photo Editor
 git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotoPhotoEditor.git -b android-17 vendor/motorola/MotoPhotoEditor
 
-# Moto Camera AI
-git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotCamera2AI.git -b android-17 vendor/motorola/MotCamera2AI
-
-git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotCamera3AI-sm7150.git -b android-17 vendor/motorola/MotCamera3AI-sm7150
-
-git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotCameraAI-common.git -b android-17 vendor/motorola/MotCameraAI-common
-
 # Moto Signature App
 git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotoSignatureApp.git -b android-17 vendor/motorola/MotoSignatureApp
 ```
+
+The patched APKs are stored in **Git LFS**. Run `git lfs install` before cloning,
+and verify `liber/proprietary/product/priv-app/MotCamera4-liber/MotCamera4-liber.apk`
+is ~178 MB (a 134-byte file is an LFS pointer, not the APK).
 ---
 
 ## ⚙️ Device tree setup

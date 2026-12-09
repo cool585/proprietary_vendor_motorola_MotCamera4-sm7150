@@ -5,8 +5,192 @@
 
 soong_namespace {
 	imports: [
-		"vendor/motorola/MotCamera-common",
 		"vendor/motorola/MotoSignatureApp",
 		"vendor/motorola/MotorolaSettingsProvider",
 	],
+}
+
+cc_prebuilt_library_shared {
+	name: "libmcf_native_window_helper.motocamera",
+	owner: "motorola",
+	strip: {
+		none: true,
+	},
+	target: {
+		android_arm: {
+			srcs: ["proprietary/system_ext/lib/libmcf_native_window_helper.motocamera.so"],
+			shared_libs: [
+				"libandroid",
+				"liblog",
+				"libnativewindow",
+				"libc++",
+				"libc",
+				"libm",
+				"libdl",
+			],
+		},
+		android_arm64: {
+			srcs: ["proprietary/system_ext/lib64/libmcf_native_window_helper.motocamera.so"],
+			shared_libs: [
+				"libandroid",
+				"liblog",
+				"libnativewindow",
+				"libc++",
+				"libc",
+				"libm",
+				"libdl",
+			],
+		},
+	},
+	compile_multilib: "both",
+	prefer: true,
+	system_ext_specific: true,
+}
+
+dex_import {
+	name: "com.motorola.androidx.camera.extensions",
+	owner: "motorola",
+	jars: ["proprietary/system_ext/framework/com.motorola.androidx.camera.extensions.jar"],
+	required: [
+		"com.motorola.androidx.camera.extensions.xml",
+	],
+	system_ext_specific: true,
+}
+
+dex_import {
+	name: "com.motorola.camera.extensions",
+	owner: "motorola",
+	jars: ["proprietary/vendor/framework/com.motorola.camera.extensions.jar"],
+	required: [
+		"com.motorola.camera.extensions.xml",
+	],
+	soc_specific: true,
+}
+
+prebuilt_etc {
+	name: "init.motcamera3.lens",
+	owner: "motorola",
+	sub_dir: "init",
+	src: "proprietary/product/etc/init/init.motcamera3.lens.rc",
+	filename_from_src: true,
+	product_specific: true,
+}
+
+prebuilt_etc {
+	name: "init.moto_package_name.motcamera3",
+	owner: "motorola",
+	sub_dir: "init",
+	src: "proprietary/product/etc/init/init.moto_package_name.motcamera3.rc",
+	filename_from_src: true,
+	product_specific: true,
+}
+
+prebuilt_etc {
+	name: "com.motorola.aiservices.maya",
+	owner: "motorola",
+	sub_dir: "permissions",
+	src: "proprietary/product/etc/permissions/com.motorola.aiservices.maya.xml",
+	filename_from_src: true,
+	product_specific: true,
+}
+
+prebuilt_etc {
+	name: "com.motorola.camera3.adobe_scan",
+	owner: "motorola",
+	sub_dir: "permissions",
+	src: "proprietary/product/etc/permissions/com.motorola.camera3.adobe_scan.xml",
+	filename_from_src: true,
+	product_specific: true,
+}
+
+prebuilt_etc {
+	name: "com.motorola.camera3.lens",
+	owner: "motorola",
+	sub_dir: "permissions",
+	src: "proprietary/product/etc/permissions/com.motorola.camera3.lens.xml",
+	filename_from_src: true,
+	product_specific: true,
+}
+
+prebuilt_etc {
+	name: "com.motorola.camera3",
+	owner: "motorola",
+	sub_dir: "permissions",
+	src: "proprietary/product/etc/permissions/com.motorola.camera3.xml",
+	filename_from_src: true,
+	product_specific: true,
+}
+
+prebuilt_etc {
+	name: "com.motorola.maya",
+	owner: "motorola",
+	sub_dir: "permissions",
+	src: "proprietary/product/etc/permissions/com.motorola.maya.xml",
+	filename_from_src: true,
+	product_specific: true,
+}
+
+prebuilt_etc {
+	name: "deviceowner-configuration-com.motorola.camera3",
+	owner: "motorola",
+	sub_dir: "permissions",
+	src: "proprietary/product/etc/permissions/deviceowner-configuration-com.motorola.camera3.xml",
+	filename_from_src: true,
+	product_specific: true,
+}
+
+prebuilt_etc {
+	name: "privapp-permissions-com.motorola.camera3",
+	owner: "motorola",
+	sub_dir: "permissions",
+	src: "proprietary/product/etc/permissions/privapp-permissions-com.motorola.camera3.xml",
+	filename_from_src: true,
+	product_specific: true,
+}
+
+prebuilt_etc {
+	name: "hiddenapi-whitelist-com.motorola.camera3",
+	owner: "motorola",
+	sub_dir: "sysconfig",
+	src: "proprietary/product/etc/sysconfig/hiddenapi-whitelist-com.motorola.camera3.xml",
+	filename_from_src: true,
+	product_specific: true,
+}
+
+prebuilt_etc {
+	name: "initial-package-stopped-states-com.motorola.camera3",
+	owner: "motorola",
+	sub_dir: "sysconfig",
+	src: "proprietary/product/etc/sysconfig/initial-package-stopped-states-com.motorola.camera3.xml",
+	filename_from_src: true,
+	product_specific: true,
+}
+
+prebuilt_etc {
+	name: "com.motorola.androidx.camera.extensions.xml",
+	owner: "motorola",
+	sub_dir: "permissions",
+	src: "proprietary/system_ext/etc/permissions/com.motorola.androidx.camera.extensions.xml",
+	filename_from_src: true,
+	system_ext_specific: true,
+}
+
+prebuilt_etc {
+	name: "public.libraries-motocamera",
+	owner: "motorola",
+	src: "proprietary/system_ext/etc/public.libraries-motocamera.txt",
+	filename_from_src: true,
+	required: [
+		"libmcf_native_window_helper.motocamera",
+	],
+	system_ext_specific: true,
+}
+
+prebuilt_etc {
+	name: "com.motorola.camera.extensions.xml",
+	owner: "motorola",
+	sub_dir: "permissions",
+	src: "proprietary/vendor/etc/permissions/com.motorola.camera.extensions.xml",
+	filename_from_src: true,
+	soc_specific: true,
 }

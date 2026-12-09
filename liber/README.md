@@ -1,33 +1,25 @@
 # Moto Camera 4 — liber (Motorola One Fusion+) build prerequisites
 
-The camera on liber is **not** a single repo. `MotCamera4-sm7150/motcamera4.mk`
-unconditionally inherits several vendor repos, and the liber path
-(`TARGET_MOTCAMERA4 := liber`) pulls two more transitively. Clone **all of the
-following** into your ROM tree (`<ROM-root>/vendor/motorola/…`) or the build will
-fail with missing `vendor/motorola/*` makefiles.
+The camera on liber still needs several vendor repos, but `MotCamera-common` and
+`MotCameraAI-common` are now **vendored inside the two camera trees**. Clone the
+5 repos below into your ROM tree (`<ROM-root>/vendor/motorola/…`) or the build
+will fail with missing `vendor/motorola/*` makefiles.
 
-## Final clone set (6 repos)
+## Final clone set (5 repos)
 
 ```bash
-# --- must come from the cool585 fork (has the liber fixes) ---
+# --- must come from the cool585 fork (liber fixes + merged common files) ---
 
-# Patched liber APK: MCF tuning fallback, video colour fix, dead AI features hidden
+# Patched liber APK + merged MotCamera-common (Camera 4 only):
+# MCF tuning fallback, video colour fix, dead AI features hidden
 git clone https://github.com/cool585/proprietary_vendor_motorola_MotCamera4-sm7150 \
     -b android-17 vendor/motorola/MotCamera4-sm7150
 
-# Adds %liber to the MotCamera3AI device filter (upstream lacks it)
+# Adds %liber to the MotCamera3AI device filter + merged MotCameraAI-common
 git clone https://github.com/cool585/proprietary_vendor_motorola_MotCamera3AI-sm7150 \
     -b android-17 vendor/motorola/MotCamera3AI-sm7150
 
 # --- upstream (Deivid21) is fine ---
-
-# Moto Camera common (buffers/tuning schema, inherited by motcamera4.mk)
-git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotCamera-common \
-    -b android-17 vendor/motorola/MotCamera-common
-
-# Moto Camera AI common (transitive dep of MotCamera3AI-sm7150)
-git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotCameraAI-common \
-    -b android-17 vendor/motorola/MotCameraAI-common
 
 # Motorola Settings Provider (required by the app)
 git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotorolaSettingsProvider \
@@ -42,8 +34,15 @@ git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotoSignatureA
     -b android-17 vendor/motorola/MotoSignatureApp
 ```
 
+> The APKs are stored in **Git LFS**. Run `git lfs install` before cloning and
+> check that `MotCamera4-liber.apk` is ~178 MB. A 134-byte file is an LFS
+> pointer, not the APK.
+
 ### Not needed
 
+- **MotCamera-common** — merged into `MotCamera4-sm7150` (Camera 4 packages,
+  props, sepolicy and framework JARs are now in that tree).
+- **MotCameraAI-common** — merged into `MotCamera3AI-sm7150`.
 - **MotCamera2AI** — only used by the `minsk` (Moto G Stylus 2021) target, which
   this fork has removed. Do **not** clone it.
 - **MotCamera3** (minsk) — removed entirely (see `motcamera4.mk`).
@@ -52,13 +51,13 @@ git clone https://gitlab.com/Deivid21/proprietary_vendor_motorola_MotoSignatureA
 
 | Repo | Needed for liber? | Reason |
 | --- | --- | --- |
-| `MotCamera4-sm7150` | Yes | The app APK + `motcamera4.mk` entry point |
-| `MotCamera3AI-sm7150` | Yes | `motcamera4.mk` inherits it for `%liber` |
-| `MotCamera-common` | Yes | `common.mk` inherited unconditionally |
-| `MotCameraAI-common` | Yes | Inherited by `MotCamera3AI-sm7150/motcamera3ai.mk` |
+| `MotCamera4-sm7150` | Yes | The app APK + `motcamera4.mk` entry point; owns the merged Camera 4 common files |
+| `MotCamera3AI-sm7150` | Yes | `motcamera4.mk` inherits it for `%liber`; owns the merged AI common permission |
 | `MotorolaSettingsProvider` | Yes | Inherited unconditionally; app needs it |
 | `MotoPhotoEditor` | Yes | Inherited unconditionally |
 | `MotoSignatureApp` | Yes | Inherited unconditionally |
+| `MotCamera-common` | **Bundled** | Vendored into `MotCamera4-sm7150`; do not clone |
+| `MotCameraAI-common` | **Bundled** | Vendored into `MotCamera3AI-sm7150`; do not clone |
 | `MotCamera2AI` | **No** | Only the removed `minsk` target used it |
 
 ## Device tree wiring

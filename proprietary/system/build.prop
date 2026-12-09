@@ -1,0 +1,5 @@
+# Expose CFA Config to specific apps
+ro.camera.cfa.packagelist=com.motorola.coresettingsext,com.motorola.camera2,com.motorola.camera3,com.motorola.camera5,com.motorola.actions
+
+# Camera
+persist.vendor.camera.privapp.list=org.codeaurora.snapcam,com.motorola.camera2,com.motorola.camera3,com.motorola.camera5
