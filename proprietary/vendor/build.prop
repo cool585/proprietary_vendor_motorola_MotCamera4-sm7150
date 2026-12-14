@@ -1,2 +1,2 @@
 vendor.camera.aux.packagelist=org.codeaurora.snapcam,com.motorola.camera2,com.motorola.camera3,com.motorola.camera5
-vendor.camera.aux.packagelist2=com.motorola.ccc,com.android.settings,com.motorola.motocit
+vendor.camera.aux.packagelist2=com.motorola.ccc,com.android.settings,com.motorola.motocit,org.lineageos.aperture
